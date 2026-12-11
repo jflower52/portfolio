@@ -141,29 +141,5 @@ export function initUI() {
     }
   });
 
-  // 6. 이력서 모달 닫기 제어 (X 버튼, 바깥 배경 클릭, ESC 키)
-  const resumeModal = document.getElementById("resumeModal");
-
-  function closeResumeModal() {
-    if (!resumeModal) return;
-    resumeModal.classList.remove("active");
-    resumeModal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  resumeModal
-    ?.querySelector(".modal-close-btn")
-    ?.addEventListener("click", closeResumeModal);
-
-  resumeModal?.addEventListener("click", (e) => {
-    if (e.target === resumeModal) {
-      closeResumeModal();
-    }
-  });
-
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && resumeModal?.classList.contains("active")) {
-      closeResumeModal();
-    }
-  });
+  // ※ 모달(이력서, 프로젝트 상세) 열기/닫기는 modal.js에서 처리
 }

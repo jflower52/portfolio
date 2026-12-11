@@ -1,54 +1,52 @@
 import { escapeHtml } from "./ui.js";
 
 /* ==========================================
+   [COMMON] 모달 공통 열기 / 닫기
+   - 화면 표시(active), 접근성(aria-hidden), 배경 스크롤 잠금을 한 곳에서 처리
+========================================== */
+function openModal(modal) {
+  if (!modal) return;
+  modal.classList.add("active");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal(modal) {
+  if (!modal) return;
+  modal.classList.remove("active");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  modal.querySelector("video")?.pause(); // 모달 닫힐 때 재생 중인 시연 영상 정지
+}
+
+/* ==========================================
    [MODAL] 모달창 열기 및 닫기 이벤트 초기화
 ========================================== */
 export function initModals() {
-  // 1. 이력서 모달 제어 로직
-  const resumeModalBtn = document.getElementById("resumeModalBtn");
   const resumeModal = document.getElementById("resumeModal");
-  const closeModalBtn = document.getElementById("closeModalBtn");
-
-  if (resumeModalBtn && resumeModal) {
-    resumeModalBtn.addEventListener("click", () => {
-      resumeModal.classList.add("active");
-      document.body.style.overflow = "hidden";
-    });
-  }
-  if (closeModalBtn && resumeModal) {
-    closeModalBtn.addEventListener("click", () => {
-      resumeModal.classList.remove("active");
-      document.body.style.overflow = "";
-    });
-  }
-  if (resumeModal) {
-    resumeModal.addEventListener("click", (e) => {
-      if (e.target === resumeModal) {
-        resumeModal.classList.remove("active");
-        document.body.style.overflow = "";
-      }
-    });
-  }
-
-  // 2. 프로젝트 상세 모달 닫기 제어 함수
   const projectModal = document.getElementById("projectModal");
-  const closeProjectModalBtn = document.getElementById("closeProjectModalBtn");
 
-  function closeProjectModal() {
-    projectModal.classList.remove("active");
-    document.body.style.overflow = "";
-    const video = document.querySelector("#pm-visual video");
-    if (video) video.pause(); // 모달 닫힐 때 재생 중인 시연 영상 정지
-  }
+  // 1. 이력서 모달 열기 버튼
+  document
+    .getElementById("resumeModalBtn")
+    ?.addEventListener("click", () => openModal(resumeModal));
 
-  if (closeProjectModalBtn && projectModal) {
-    closeProjectModalBtn.addEventListener("click", closeProjectModal);
-  }
-  if (projectModal) {
-    projectModal.addEventListener("click", (e) => {
-      if (e.target === projectModal) closeProjectModal();
+  // 2. 모든 모달 공통 닫기: X 버튼, 바깥 배경 클릭
+  [resumeModal, projectModal].forEach((modal) => {
+    if (!modal) return;
+    modal
+      .querySelector(".modal-close-btn")
+      ?.addEventListener("click", () => closeModal(modal));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal(modal);
     });
-  }
+  });
+
+  // 3. ESC 키: 열려 있는 모달 닫기
+  window.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    document.querySelectorAll(".modal-overlay.active").forEach(closeModal);
+  });
 }
 
 /* ==========================================
@@ -177,6 +175,5 @@ export function openProjectModal(p) {
   }
 
   // 모달창 활성화 및 배경 스크롤 잠금
-  projectModal.classList.add("active");
-  document.body.style.overflow = "hidden";
+  openModal(projectModal);
 }
