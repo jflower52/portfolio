@@ -84,6 +84,13 @@ export function openProjectModal(p) {
   document.getElementById("pm-duration").textContent =
     p.duration || "기간 미상";
 
+  // 프로젝트 소개 및 주요 작업
+  document.getElementById("pm-about").hidden = !p.summary;
+  document.getElementById("pm-summary").textContent = p.summary || "";
+  document.getElementById("pm-highlights").innerHTML = (p.highlights || [])
+    .map((h) => `<li>${escapeHtml(h)}</li>`)
+    .join("");
+
   const roleWrapper = document.getElementById("pm-role-wrapper");
   if (p.role) {
     document.getElementById("pm-role").textContent = p.role;
@@ -176,4 +183,5 @@ export function openProjectModal(p) {
 
   // 모달창 활성화 및 배경 스크롤 잠금
   openModal(projectModal);
+  projectModal.querySelector(".modal-body").scrollTop = 0; // 이전 프로젝트의 스크롤 위치 초기화
 }
