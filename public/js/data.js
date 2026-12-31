@@ -19,7 +19,24 @@
    - color      : 카드 테마 그라데이션 색상 배열
 ========================================== */
 export const PROJECTS = [
-  // 1. 던데이 (2026.09.24 ~ 2026.09.26)
+  // 1. ESSAINE (2026.12.14 ~ 2026.12.31)
+  {
+    id: 10,
+    title: "ESSAINE",
+    desc: "주문부터 관리자 화면까지 동작하는 여성복 쇼핑몰 데모",
+    type: "single",
+    duration: "2026.12.14 ~ 2026.12.31",
+    role: "개인 프로젝트 (전체 개발)",
+    tags: ["React", "TypeScript", "React Router", "Vite", "Vitest", "CSS"],
+    github: "https://github.com/jflower52/essaine",
+    deploy: "https://jflower52.github.io/essaine/",
+    download: "",
+    image: "img/essaine.jpg",
+    video: "",
+    report: "",
+    color: ["#fff2e6", "#fff8f0"],
+  },
+  // 2. 던데이 (2026.09.24 ~ 2026.09.26)
   {
     id: 4,
     title: "던데이",
@@ -45,7 +62,7 @@ export const PROJECTS = [
     report: "",
     color: ["#fff2e6", "#fff8f0"],
   },
-  // 2. 오늘 한 빵 (2025.07.01 ~ 2025.07.25)
+  // 3. 오늘 한 빵 (2025.07.01 ~ 2025.07.25)
   {
     id: 2,
     title: "오늘 한 빵",
@@ -71,7 +88,7 @@ export const PROJECTS = [
     report: "report/todayhanbbang.pptx",
     color: ["#ffeaf6", "#fff2fb"],
   },
-  // 3. Good-Ping (2025.06.16 ~ 2025.06.27)
+  // 4. Good-Ping (2025.06.16 ~ 2025.06.27)
   {
     id: 1,
     title: "Good-Ping",
@@ -88,7 +105,7 @@ export const PROJECTS = [
     report: "report/goodping.pdf",
     color: ["#e3efff", "#f0f5ff"],
   },
-  // 4. i-Mon (2025.04.29 ~ 2025.06.11)
+  // 5. i-Mon (2025.04.29 ~ 2025.06.11)
   {
     id: 3,
     title: "i-Mon",
@@ -116,7 +133,7 @@ export const PROJECTS = [
     report: "report/imon.pdf",
     color: ["#e6fff4", "#effff8"],
   },
-  // 5. 포켓몬 도감 (2025.04.17 ~ 2025.04.25)
+  // 6. 포켓몬 도감 (2025.04.17 ~ 2025.04.25)
   {
     id: 5,
     title: "포켓몬 도감",
@@ -133,7 +150,7 @@ export const PROJECTS = [
     report: "",
     color: ["#f2ebff", "#f8f5ff"],
   },
-  // 6. ArtB (2025.03.19 ~ 2025.04.02)
+  // 7. ArtB (2025.03.19 ~ 2025.04.02)
   {
     id: 6,
     title: "ArtB",
@@ -151,7 +168,7 @@ export const PROJECTS = [
     report: "",
     color: ["#e3efff", "#f0f5ff"],
   },
-  // 7. 카페 키오스크 (해커톤) (2024.08.21 ~ 2024.08.23)
+  // 8. 카페 키오스크 (해커톤) (2024.08.21 ~ 2024.08.23)
   {
     id: 7,
     title: "카페 키오스크 (해커톤)",
@@ -168,7 +185,7 @@ export const PROJECTS = [
     report: "report/kiosk.pptx",
     color: ["#e6fff4", "#effff8"],
   },
-  // 8. Emodiary (2024.03.02 ~ 2024.08.20)
+  // 9. Emodiary (2024.03.02 ~ 2024.08.20)
   {
     id: 9,
     title: "Emodiary",
@@ -209,7 +226,7 @@ export const PROJECTS = [
     ],
     color: ["#f2ebff", "#f8f5ff"],
   },
-  // 9. 펫노프 (2023.11.07 ~ 2023.12.04)
+  // 10. 펫노프 (2023.11.07 ~ 2023.12.04)
   {
     id: 8,
     title: "펫노프",
