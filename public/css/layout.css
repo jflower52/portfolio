@@ -291,6 +291,7 @@
 }
 .pm-about p {
   margin: 0;
+  white-space: pre-line;
 }
 .pm-about h4 {
   margin: 20px 0 8px;
