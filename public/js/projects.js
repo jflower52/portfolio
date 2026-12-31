@@ -93,6 +93,7 @@ export function initProjects() {
     return `
     <article class="card" aria-label="${escapeHtml(p.title)} 카드">
       ${thumbContent}
+      <div class="card-caption" aria-hidden="true">${escapeHtml(p.title)}</div>
       <div class="card-overlay">
         <span class="proj-type">${typeLabel}</span>
         <h4>${escapeHtml(p.title)}</h4>

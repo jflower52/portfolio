@@ -93,6 +93,28 @@
 }
 
 /* ==========================================
+   [PROJECTS] 카드 하단 제목 (항상 표시, 오버레이가 뜨면 숨김)
+========================================== */
+.card-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 36px 16px 12px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55) 60%);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .card-caption,
+.card:has(:focus-visible) .card-caption {
+  opacity: 0;
+}
+
+/* ==========================================
    [PROJECTS] 카드 호버 오버레이 및 상세 내용
 ========================================== */
 .card-overlay {
@@ -113,7 +135,8 @@
   text-align: center;
 }
 
-.card:hover .card-overlay {
+.card:hover .card-overlay,
+.card:has(:focus-visible) .card-overlay {
   opacity: 1;
 }
 
