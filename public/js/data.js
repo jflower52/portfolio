@@ -293,7 +293,7 @@ export const PROJECTS = [
       },
       {
         label: "결과보고서 (HWP) 다운로드",
-        file: "report/emodiary_report.hwp",
+        file: "report/emodiary_report.hwpx",
       },
     ],
     color: ["#f2ebff", "#f8f5ff"],
