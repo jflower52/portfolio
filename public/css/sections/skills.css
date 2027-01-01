@@ -110,7 +110,7 @@
   display: inline-block;
 }
 .c-github {
-  color: #181717;
+  color: var(--text);
 }
 .c-discord {
   color: #5865f2;
@@ -133,6 +133,12 @@
 /* ==========================================
    [COLORS] 추가 확장된 스킬 아이콘 색상
 ========================================== */
+.c-ts {
+  color: #3178c6;
+}
+.c-java {
+  color: #e76f00;
+}
 .c-tailwind {
   color: #06b6d4;
 }
